@@ -145,6 +145,8 @@ with tab_chart:
     else:
         daily = view.set_index("event_time").resample("D").size().reset_index(name="jumlah")
         st.plotly_chart(px.line(daily, x="event_time", y="jumlah", title="Tren harian (UTC)"))
+        hourly = view["event_time"].dt.hour.value_counts().sort_index().rename_axis("jam").reset_index(name="jumlah")
+        st.plotly_chart(px.bar(hourly, x="jam", y="jumlah", title="Event per jam UTC"))
         a, b = st.columns(2)
         a.plotly_chart(px.histogram(view, x="magnitude", title="Distribusi magnitudo"))
         b.plotly_chart(px.histogram(view, x="depth_km", title="Distribusi kedalaman"))

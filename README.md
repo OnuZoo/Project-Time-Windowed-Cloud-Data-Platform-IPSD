@@ -3,77 +3,76 @@
 
 # 🌍 Time-Windowed Cloud Data Platform
 
-### End-to-End Cloud Data Engineering | Earthquake Analytics
+### Platform Data Engineering Berbasis Cloud untuk Analisis Gempa Bumi
 
-**A production-inspired cloud data engineering platform for processing, validating, storing, and visualizing earthquake events through a time-windowed data pipeline.**
+**Merancang, mengimplementasikan, mengevaluasi, dan mempresentasikan platform Data Engineering end-to-end yang terinspirasi dari lingkungan produksi dengan memanfaatkan infrastruktur cloud gratis.**
 
 <p>
   <a href="https://github.com/OnuZoo/Project-Time-Windowed-Cloud-Data-Platform-IPSD">
-    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub">
   </a>
   <a href="https://time-windowed-cloud-data-platform-akprasad.streamlit.app/">
     <img src="https://img.shields.io/badge/Live-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Dashboard">
   </a>
   <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Apache%20Spark-PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" alt="PySpark">
-  <img src="https://img.shields.io/badge/PostgreSQL-Supabase-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/PySpark-Apache%20Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" alt="PySpark">
+  <img src="https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/Cloud-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
 </p>
 
 </div>
 
 ---
 
-## 📌 Overview
+## 📌 Tentang Proyek
 
-The **Time-Windowed Cloud Data Platform** is an end-to-end data engineering project designed to demonstrate how a cloud-based analytical data platform can be built using accessible cloud infrastructure and open-source technologies.
+**Time-Windowed Cloud Data Platform** merupakan proyek Data Engineering yang berfokus pada pembangunan platform pengolahan dan analisis data gempa bumi secara end-to-end menggunakan infrastruktur berbasis cloud.
 
-The platform processes earthquake event data from public REST APIs through a structured data pipeline, applies data cleaning and quality validation, organizes the processed information into analytical datasets, and stores the results in a cloud-hosted PostgreSQL database.
+Proyek ini dirancang untuk mendemonstrasikan bagaimana data dari sumber eksternal dapat dikumpulkan, diproses, divalidasi, disimpan dalam database cloud, dan disajikan melalui dashboard analitik interaktif.
 
-The processed data is then made accessible through an interactive Streamlit dashboard, enabling users to explore earthquake events, analyze temporal patterns, examine geographical distributions, and monitor pipeline execution records.
+Dengan memanfaatkan teknologi seperti PySpark, Google Colab, Supabase PostgreSQL, dan Streamlit Community Cloud, platform ini mengimplementasikan alur kerja pengolahan data yang terstruktur tanpa memerlukan infrastruktur server berbayar secara khusus.
 
-The project follows a production-inspired approach to data engineering, emphasizing structured processing, data quality, time-windowed execution, analytical storage, and operational observability.
+Sistem ini tidak hanya berfokus pada pengolahan data, tetapi juga memperhatikan kualitas data, keterlacakan proses, pemantauan eksekusi pipeline, serta penyajian informasi yang mudah dipahami oleh pengguna.
 
-> **Project Objective:** To design, implement, evaluate, and demonstrate a complete cloud data engineering workflow using a scalable architecture while minimizing infrastructure costs through free-tier cloud services.
+### Tujuan Utama
 
----
-
-## 🎯 Project Objectives
-
-- Build an end-to-end data engineering pipeline from external data sources to an analytical dashboard.
-- Implement time-windowed data processing to organize and process events based on defined UTC intervals.
-- Apply data cleaning, transformation, and validation to improve data quality.
-- Design a structured PostgreSQL data warehouse for analytical workloads.
-- Implement data quality monitoring and pipeline execution auditing.
-- Develop an interactive dashboard for data exploration and visualization.
-- Demonstrate cloud-based data engineering without requiring dedicated paid infrastructure.
+- Membangun pipeline Data Engineering end-to-end dari sumber data eksternal hingga dashboard analitik.
+- Mengimplementasikan pemrosesan data berbasis rentang waktu (*Time-Windowed Processing*).
+- Menerapkan proses pembersihan, transformasi, dan validasi data.
+- Merancang penyimpanan data analitik menggunakan PostgreSQL.
+- Menyediakan mekanisme pencatatan dan pemantauan eksekusi pipeline.
+- Mengembangkan dashboard interaktif untuk eksplorasi dan visualisasi data gempa bumi.
+- Mendemonstrasikan penerapan teknologi cloud dalam proyek Data Engineering dengan biaya infrastruktur minimal.
 
 ---
 
-## 🏗️ System Architecture
+## 🏗️ Arsitektur Sistem
 
-The platform consists of several interconnected components, each responsible for a specific stage of the data engineering workflow.
+Platform ini menggunakan arsitektur pipeline yang menghubungkan sumber data eksternal, proses pengolahan data, penyimpanan cloud, dan dashboard analitik.
 
 ```mermaid
 flowchart TD
-    A["Public REST API<br/>Earthquake Event Data"]
+    A["Public REST API<br/>Sumber Data Gempa Bumi"]
 
-    B["Google Colab<br/>PySpark Data Pipeline"]
+    B["Google Colab<br/>Lingkungan Pemrosesan"]
 
-    C["Time-Windowed<br/>Data Extraction"]
+    C["PySpark<br/>Data Extraction & Processing"]
 
-    D["Data Cleaning<br/>Transformation & Validation"]
+    D["Time-Windowed Processing<br/>Pengolahan Berdasarkan Rentang Waktu"]
 
-    E["Data Quality Gate<br/>Valid / Rejected Records"]
+    E["Data Cleaning & Transformation<br/>Pembersihan dan Transformasi Data"]
 
-    F["Supabase PostgreSQL<br/>Cloud Analytical Database"]
+    F["Data Quality Validation<br/>Validasi Kualitas Data"]
 
-    G["Fact & Summary Tables"]
+    G["Supabase PostgreSQL<br/>Cloud Database"]
 
-    H["Run Audit & Quarantine"]
+    H["Fact Earthquake<br/>Data Kejadian Gempa"]
 
-    I["Streamlit Community Cloud<br/>Interactive Dashboard"]
+    I["Run Audit & Quarantine<br/>Monitoring dan Data Rejected"]
 
-    J["Analytics & Visualization<br/>Charts · Maps · KPIs"]
+    J["Streamlit Community Cloud<br/>Dashboard Analitik"]
+
+    K["Interactive Analytics<br/>Grafik · Peta · Data Explorer"]
 
     A --> B
     B --> C
@@ -81,128 +80,126 @@ flowchart TD
     D --> E
     E --> F
     F --> G
-    F --> H
+    G --> H
     G --> I
-    H --> I
+    H --> J
     I --> J
+    J --> K
 
     style A fill:#E3F2FD,stroke:#1976D2,color:#111
-    style B fill:#FFF3E0,stroke:#E65100,color:#111
-    style F fill:#E8F5E9,stroke:#2E7D32,color:#111
-    style I fill:#FCE4EC,stroke:#C2185B,color:#111
+    style C fill:#FFF3E0,stroke:#E65100,color:#111
+    style G fill:#E8F5E9,stroke:#2E7D32,color:#111
+    style J fill:#FCE4EC,stroke:#C2185B,color:#111
 ```
 
-### Data Pipeline Workflow
+### Alur Kerja Pipeline
 
-| Stage | Component | Responsibility |
+| Tahapan | Komponen | Deskripsi |
 |---|---|---|
-| 1. Ingestion | Public REST API | Retrieve earthquake event records |
-| 2. Extraction | PySpark / Google Colab | Process data within defined time windows |
-| 3. Transformation | PySpark | Clean, normalize, and transform raw records |
-| 4. Validation | Data Quality Gate | Validate records and identify rejected data |
-| 5. Storage | Supabase PostgreSQL | Store processed events and analytical datasets |
-| 6. Monitoring | Run Audit | Record execution status and processing metrics |
-| 7. Visualization | Streamlit | Present interactive analytics and data exploration |
+| 1. Data Ingestion | Public REST API | Mengambil data kejadian gempa bumi dari sumber eksternal |
+| 2. Data Extraction | Google Colab | Menjalankan proses pengambilan dan pengolahan data |
+| 3. Data Processing | PySpark | Memproses data berdasarkan rentang waktu yang ditentukan |
+| 4. Data Transformation | PySpark | Membersihkan dan menstandarkan struktur data |
+| 5. Data Validation | Data Quality Gate | Memvalidasi data dan mengidentifikasi data yang tidak memenuhi kriteria |
+| 6. Data Storage | Supabase PostgreSQL | Menyimpan data yang telah diproses ke database cloud |
+| 7. Data Monitoring | Run Audit | Mencatat status dan statistik eksekusi pipeline |
+| 8. Data Visualization | Streamlit | Menampilkan hasil pengolahan dalam dashboard analitik |
 
 ---
 
-## ✨ Key Features
+## ✨ Fitur Utama
 
 ### 🔄 Time-Windowed Data Processing
 
-The pipeline is designed around configurable time intervals, allowing earthquake records to be processed within specific temporal boundaries.
+Pemrosesan data dilakukan dengan pendekatan berbasis rentang waktu untuk mengorganisasi data berdasarkan periode tertentu.
 
-This approach supports structured data extraction and helps establish a foundation for repeatable incremental processing workflows.
+Pendekatan ini membantu pengelolaan data secara terstruktur, mendukung pemrosesan per periode, dan menjadi dasar bagi pengembangan pipeline incremental di masa mendatang.
 
-### 🧹 Data Cleaning & Quality Validation
+### 🧹 Data Cleaning & Transformation
 
-The data processing workflow focuses on maintaining data integrity through validation and transformation.
+Proses pembersihan dan transformasi dilakukan untuk meningkatkan konsistensi dan kualitas data sebelum disimpan ke database.
 
-Key data quality considerations include:
+Beberapa aspek validasi data meliputi:
 
-- Event identifier uniqueness.
-- Valid geographical coordinates.
-- Non-negative magnitude and depth values.
-- Consistent UTC timestamps.
-- Standardized event categories.
-- Separation of valid and rejected records.
+- Identifikasi event ID yang unik.
+- Validasi koordinat geografis.
+- Validasi nilai magnitudo dan kedalaman.
+- Standardisasi timestamp dalam UTC.
+- Konsistensi kategori magnitudo dan kedalaman.
+- Pemisahan data valid dan data yang ditolak.
 
-### 🗄️ Cloud Analytical Database
+### 🗄️ Cloud Database
 
-The platform uses Supabase PostgreSQL to organize processed data into structured analytical tables.
+Platform menggunakan Supabase PostgreSQL sebagai penyimpanan data analitik berbasis cloud.
 
-The database includes:
-
-- Fact tables for earthquake event records.
-- Summary tables for analytical aggregation.
-- Execution audit records.
-- Quarantine records for rejected data.
-- Indexes to support temporal and regional data access.
+Database dirancang untuk menyimpan data kejadian gempa bumi, metadata eksekusi pipeline, dan data yang tidak lolos validasi.
 
 ### 📊 Interactive Analytics Dashboard
 
-The Streamlit dashboard provides an interactive interface for exploring earthquake data.
+Dashboard berbasis Streamlit menyediakan antarmuka interaktif untuk mengeksplorasi data gempa bumi.
 
-Dashboard capabilities include:
+Fitur dashboard meliputi:
 
-- Key performance indicators for filtered events.
-- Maximum earthquake magnitude.
-- Total event records.
-- Tsunami event flags.
-- Daily earthquake event trends.
-- Hourly event distribution.
-- Magnitude and depth distribution.
-- Top earthquake regions.
-- Geographical earthquake visualization.
-- Data explorer with searchable event records.
-- Pipeline execution history.
+- KPI jumlah event yang sesuai filter.
+- Total data yang tersimpan dalam database.
+- Magnitudo gempa maksimum.
+- Jumlah event dengan flag tsunami.
+- Tren kejadian gempa harian.
+- Distribusi kejadian gempa per jam.
+- Distribusi magnitudo.
+- Distribusi kedalaman gempa.
+- Analisis 10 wilayah dengan jumlah event tertinggi.
+- Visualisasi lokasi gempa pada peta dunia.
+- Data Explorer untuk pencarian dan eksplorasi data.
+- Riwayat eksekusi pipeline.
 
-### 🕒 Pipeline Execution Monitoring
+### 🕒 Pipeline Monitoring & Audit
 
-The platform maintains execution records to support pipeline observability.
+Sistem menyediakan pencatatan eksekusi pipeline untuk membantu proses monitoring dan evaluasi.
 
-The audit table tracks:
+Informasi audit meliputi:
 
-- Pipeline run identifier.
-- Processing window start and end.
-- Raw record count.
-- Clean record count.
-- Rejected record count.
-- Execution duration.
-- Pipeline status.
+- ID eksekusi pipeline.
+- Awal dan akhir rentang waktu pemrosesan.
+- Jumlah data mentah.
+- Jumlah data bersih.
+- Jumlah data yang ditolak.
+- Durasi eksekusi.
+- Status pipeline.
 
-### ☁️ Cloud-Based Deployment
+### ☁️ Cloud-Based Infrastructure
 
-The project is designed to operate using cloud services without requiring a dedicated physical server.
+Proyek memanfaatkan layanan cloud untuk mengurangi kebutuhan infrastruktur lokal.
 
-| Component | Platform |
+| Komponen | Teknologi |
 |---|---|
-| Data Processing | Google Colab |
-| Data Transformation | PySpark |
-| Analytical Database | Supabase PostgreSQL |
+| Sumber Data | Public REST API |
+| Data Processing | PySpark |
+| Lingkungan Eksekusi | Google Colab |
+| Cloud Database | Supabase PostgreSQL |
 | Source Code Management | GitHub |
 | Dashboard Framework | Streamlit |
 | Dashboard Hosting | Streamlit Community Cloud |
 
 ---
 
-## 🧰 Technology Stack
+## 🧰 Teknologi yang Digunakan
 
 <div align="center">
 
-| Technology | Purpose |
+| Teknologi | Fungsi |
 |---|---|
-| Python | Core programming language |
-| PySpark | Distributed-style data processing and transformation |
-| Google Colab | Cloud-based development and execution environment |
-| Public REST API | External earthquake event data source |
-| Pandas | Data manipulation and analytical processing |
-| NumPy | Numerical operations |
-| PostgreSQL | Relational analytical database |
-| Supabase | Managed cloud database infrastructure |
-| Streamlit | Interactive web dashboard |
-| Plotly | Interactive charts and geographical visualization |
-| GitHub | Source code management and collaboration |
+| Python | Bahasa pemrograman utama |
+| Apache Spark / PySpark | Pemrosesan dan transformasi data |
+| Google Colab | Lingkungan pengembangan dan eksekusi berbasis cloud |
+| Public REST API | Sumber data kejadian gempa bumi |
+| Pandas | Manipulasi dan analisis data |
+| NumPy | Operasi numerik |
+| PostgreSQL | Database relasional untuk penyimpanan data analitik |
+| Supabase | Infrastruktur database cloud |
+| Streamlit | Framework dashboard interaktif |
+| Plotly | Visualisasi grafik dan data geografis |
+| GitHub | Pengelolaan kode sumber dan dokumentasi |
 
 </div>
 
@@ -210,26 +207,26 @@ The project is designed to operate using cloud services without requiring a dedi
 
 ## 🗃️ Database Design
 
-The database is designed to separate event-level data, aggregated analytical data, and pipeline execution metadata.
+Database dirancang untuk mendukung penyimpanan data kejadian gempa, pencatatan eksekusi pipeline, serta eksplorasi data analitik.
 
-### Core Tables
+### Tabel Utama
 
-| Table | Description |
+| Tabel | Deskripsi |
 |---|---|
-| `fact_earthquake` | Stores validated earthquake event records |
-| `run_audit` | Stores pipeline execution metadata and status |
-| `quarantine_earthquake` | Stores rejected records and rejection reasons |
-| `summary_magnitude` | Aggregated statistics by magnitude category |
-| `summary_depth` | Aggregated statistics by depth category |
-| `summary_hourly` | Hourly earthquake event aggregation |
-| `summary_region` | Regional earthquake statistics |
+| `fact_earthquake` | Menyimpan data kejadian gempa bumi |
+| `run_audit` | Menyimpan metadata dan status eksekusi pipeline |
+| `quarantine_earthquake` | Menyimpan data yang ditolak beserta alasan penolakannya |
+| `summary_magnitude` | Menyimpan agregasi data berdasarkan kategori magnitudo |
+| `summary_depth` | Menyimpan agregasi data berdasarkan kategori kedalaman |
+| `summary_hourly` | Menyimpan agregasi data berdasarkan waktu kejadian |
+| `summary_region` | Menyimpan agregasi data berdasarkan wilayah |
 
-### Data Model
+### Konsep Relasi Data
 
 ```mermaid
 erDiagram
-    RUN_AUDIT ||--o{ FACT_EARTHQUAKE : tracks
-    RUN_AUDIT ||--o{ QUARANTINE_EARTHQUAKE : records
+    RUN_AUDIT ||--o{ FACT_EARTHQUAKE : mencatat
+    RUN_AUDIT ||--o{ QUARANTINE_EARTHQUAKE : merekam
 
     RUN_AUDIT {
         uuid run_id PK
@@ -246,12 +243,14 @@ erDiagram
         text event_id PK
         timestamptz time_utc
         float magnitude
-        text place
+        float depth_km
         float latitude
         float longitude
-        float depth_km
-        integer tsunami
+        text place
         text region
+        integer tsunami
+        text alert
+        text event_type
         uuid run_id FK
     }
 
@@ -261,83 +260,55 @@ erDiagram
         text reject_reason
         jsonb raw_record
     }
-
-    SUMMARY_MAGNITUDE {
-        text magnitude_category PK
-        integer event_count
-        float avg_magnitude
-        float max_magnitude
-    }
-
-    SUMMARY_DEPTH {
-        text depth_category PK
-        integer event_count
-        float avg_depth_km
-        float max_magnitude
-    }
-
-    SUMMARY_HOURLY {
-        date date_utc PK
-        smallint hour_utc PK
-        integer event_count
-        float avg_magnitude
-        float max_magnitude
-    }
-
-    SUMMARY_REGION {
-        text region PK
-        integer event_count
-        float avg_magnitude
-        float max_magnitude
-        integer tsunami_count
-    }
 ```
+
+> Catatan: Diagram menggambarkan konsep hubungan data. Struktur tabel, tipe kolom, dan relasi final mengikuti implementasi pada `SQL.sql`.
 
 ---
 
-## 📂 Repository Structure
+## 📂 Struktur Repository
 
 ```text
 Project-Time-Windowed-Cloud-Data-Platform-IPSD/
 │
 ├── notebooks/
-│   └── Data Engineering Pipeline
-│       └── Google Colab / PySpark Workflow
+│   └── Notebook Data Engineering Pipeline
+│       └── Google Colab & PySpark Workflow
 │
 ├── app.py
-│   └── Streamlit Analytics Dashboard
+│   └── Aplikasi Dashboard Analitik Streamlit
 │
 ├── SQL.sql
-│   └── PostgreSQL Schema & Database Setup
+│   └── Skema Database dan Konfigurasi PostgreSQL
 │
 ├── requirements.txt
-│   └── Python Dependencies
+│   └── Dependensi Python
 │
 ├── secrets.toml.example
-│   └── Example Database Connection Configuration
+│   └── Contoh Konfigurasi Koneksi Database
 │
 ├── .gitignore
-│   └── Git Ignore Rules
+│   └── Aturan File yang Tidak Disertakan ke Git
 │
 └── README.md
-    └── Project Documentation
+    └── Dokumentasi Proyek
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Instalasi dan Menjalankan Proyek
 
-### Prerequisites
+### Prasyarat
 
-Before running the project, ensure that the following are available:
+Sebelum menjalankan proyek, pastikan telah tersedia:
 
 - Python 3.x
 - Git
-- A Supabase account
-- A Google account for Google Colab
-- A public REST API endpoint providing earthquake event data
+- Akun Supabase
+- Akun Google untuk Google Colab
+- Akses ke Public REST API sumber data gempa bumi
 
-### 1. Clone the Repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/OnuZoo/Project-Time-Windowed-Cloud-Data-Platform-IPSD.git
@@ -345,13 +316,13 @@ git clone https://github.com/OnuZoo/Project-Time-Windowed-Cloud-Data-Platform-IP
 cd Project-Time-Windowed-Cloud-Data-Platform-IPSD
 ```
 
-### 2. Create a Virtual Environment
+### 2. Membuat Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment.
+Aktifkan virtual environment.
 
 **Windows**
 
@@ -365,155 +336,164 @@ Activate the environment.
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### 3. Instalasi Dependensi
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Supabase PostgreSQL
+### 4. Konfigurasi Database Supabase
 
-Create a Supabase project and obtain the PostgreSQL connection string from the database connection settings.
+Buat proyek Supabase dan dapatkan informasi koneksi PostgreSQL melalui pengaturan database.
 
-Open the Supabase SQL Editor and execute:
+Buka Supabase SQL Editor, kemudian jalankan isi file:
 
 ```text
 SQL.sql
 ```
 
-This initializes the database schema required by the dashboard and data pipeline.
+Langkah ini digunakan untuk menyiapkan struktur database yang dibutuhkan oleh pipeline dan dashboard.
 
-### 5. Configure Database Credentials
+### 5. Konfigurasi Credentials
 
-Create a local Streamlit secrets configuration.
+Buat folder konfigurasi Streamlit:
 
 ```bash
 mkdir .streamlit
 ```
 
-Copy the example configuration:
+Salin file konfigurasi contoh:
 
 ```bash
 cp secrets.toml.example .streamlit/secrets.toml
 ```
 
-On Windows, you may also copy the file manually.
+Pada Windows, file tersebut dapat disalin secara manual.
 
-Edit `.streamlit/secrets.toml`:
+Edit file `.streamlit/secrets.toml` dan sesuaikan dengan koneksi database:
 
 ```toml
-SUPABASE_DB_URL = "postgresql://YOUR_USER:YOUR_PASSWORD@YOUR_HOST:5432/postgres"
+SUPABASE_DB_URL = "postgresql://USER:PASSWORD@HOST:5432/postgres"
 ```
 
-Replace the placeholder values with your actual Supabase PostgreSQL connection details.
+Ganti nilai `USER`, `PASSWORD`, dan `HOST` dengan informasi koneksi database milikmu.
 
-> Never commit database credentials, passwords, or private connection strings to GitHub.
+**Penting:** Jangan pernah mengunggah file credentials atau password database ke repository publik.
 
-### 6. Run the Dashboard
+### 6. Menjalankan Dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-The dashboard will become available at:
+Dashboard dapat diakses melalui browser pada alamat:
 
 ```text
 http://localhost:8501
 ```
 
-If no database configuration is detected, the dashboard uses generated demonstration data.
+Jika konfigurasi database belum tersedia, dashboard akan menampilkan data demonstrasi sintetis.
 
 ---
 
 ## 📈 Dashboard Preview
 
-The platform provides multiple analytical views for exploring earthquake activity.
+Dashboard menyediakan beberapa tampilan analitik untuk mengeksplorasi data kejadian gempa bumi.
 
-| Dashboard Section | Description |
+| Bagian Dashboard | Fungsi |
 |---|---|
-| KPI Overview | Event count, maximum magnitude, database total, tsunami flags |
-| Time-Series Analytics | Daily and hourly event trends |
-| Magnitude Analytics | Earthquake magnitude distribution |
-| Depth Analytics | Earthquake depth distribution |
-| Regional Analytics | Top regions based on event count |
-| Geographical Map | Earthquake locations across the globe |
-| Data Explorer | Searchable and filterable event records |
-| Run History | Pipeline execution and audit information |
+| KPI Overview | Menampilkan jumlah event, magnitudo maksimum, dan flag tsunami |
+| Grafik | Menampilkan tren harian, distribusi per jam, magnitudo, dan kedalaman |
+| Peta | Memvisualisasikan lokasi kejadian gempa secara geografis |
+| Data Explorer | Menyediakan pencarian dan eksplorasi data event |
+| Riwayat Run | Menampilkan catatan eksekusi pipeline |
 
 ### Live Dashboard
 
-**Explore the deployed application:**
-
-[Open Time-Windowed Cloud Data Platform Dashboard](https://time-windowed-cloud-data-platform-akprasad.streamlit.app/)
+🚀 **[Buka Dashboard Time-Windowed Cloud Data Platform](https://time-windowed-cloud-data-platform-akprasad.streamlit.app/)**
 
 ---
 
-## 🔐 Security & Data Integrity
+## 🔐 Keamanan dan Integritas Data
 
-The platform incorporates database-level controls and validation mechanisms to support reliable data storage.
+Keamanan dan integritas data menjadi bagian penting dalam pengembangan platform.
 
-- PostgreSQL constraints enforce valid values for selected data fields.
-- Primary keys help prevent duplicate event identifiers.
-- Foreign key relationships maintain pipeline run traceability.
-- Quarantine storage preserves records rejected by data quality validation.
-- Row Level Security (RLS) is enabled on the analytical tables.
-- Database access is configured through private connection credentials.
-- Sensitive configuration files are excluded from source control.
+Beberapa mekanisme yang diterapkan meliputi:
 
-The dashboard accesses PostgreSQL using a configured database connection rather than exposing database credentials through public client-side interfaces.
+- Penggunaan PostgreSQL constraints untuk menjaga validitas data.
+- Primary key untuk menjaga keunikan identitas event.
+- Foreign key untuk menjaga keterkaitan data dengan eksekusi pipeline.
+- Penyimpanan data yang ditolak melalui mekanisme quarantine.
+- Pengaturan Row Level Security (RLS) pada tabel database.
+- Penggunaan konfigurasi credentials untuk koneksi database.
+- Pengecualian file sensitif dari source code management.
 
----
-
-## 🎓 Academic Context
-
-This project is developed as part of an Information Processing and System Design (IPSD) learning initiative.
-
-It demonstrates the practical application of data engineering concepts through an end-to-end implementation involving data ingestion, processing, validation, cloud storage, analytical modeling, monitoring, and visualization.
-
-The project aims to bridge the gap between theoretical data engineering concepts and practical cloud-based implementation.
+Dashboard mengakses database menggunakan konfigurasi koneksi yang telah disediakan, sehingga credentials tidak perlu ditampilkan dalam antarmuka pengguna.
 
 ---
 
-## 🔮 Future Development
+## 🎓 Konteks Akademik
 
-Potential areas for further improvement include:
+Proyek ini dikembangkan dalam konteks pembelajaran Information Processing and System Design (IPSD).
 
-- Automated pipeline scheduling.
-- Fully incremental ingestion and deduplication.
-- Improved pipeline retry and recovery mechanisms.
-- Automated data quality reporting.
-- Expanded analytical dashboards.
-- Additional geographical and temporal visualizations.
-- Automated pipeline testing.
-- Enhanced operational monitoring.
-- Scalable processing for larger datasets.
+Implementasi proyek mencakup penerapan konsep Data Engineering melalui proses:
 
----
+- Data Ingestion
+- Data Extraction
+- Data Processing
+- Data Cleaning
+- Data Transformation
+- Data Validation
+- Data Storage
+- Data Monitoring
+- Data Visualization
 
-## 👥 Contributors
-
-Developed by **OnuZoo Project Team**
-
-GitHub Organization: [OnuZoo](https://github.com/OnuZoo)
-
-Project Repository:
-
-[Project-Time-Windowed-Cloud-Data-Platform-IPSD](https://github.com/OnuZoo/Project-Time-Windowed-Cloud-Data-Platform-IPSD)
+Proyek ini bertujuan untuk menghubungkan konsep teoritis Data Engineering dengan implementasi praktis menggunakan teknologi cloud dan open-source.
 
 ---
 
-## 📄 License
+## 🔮 Pengembangan Selanjutnya
 
-This project is intended for educational, research, and demonstration purposes.
+Beberapa potensi pengembangan yang dapat dilakukan pada platform ini meliputi:
 
-Please refer to the repository's license information before redistributing or reusing the source code.
+- Otomatisasi penjadwalan pipeline.
+- Implementasi incremental ingestion dan deduplikasi.
+- Mekanisme retry dan recovery pipeline.
+- Peningkatan sistem pelaporan kualitas data.
+- Pengembangan dashboard analitik yang lebih luas.
+- Penambahan visualisasi temporal dan geografis.
+- Implementasi pengujian otomatis pipeline.
+- Pengembangan monitoring operasional.
+- Optimasi pemrosesan untuk dataset berukuran lebih besar.
+
+---
+
+## 👥 Kontributor
+
+Dikembangkan oleh **Tim OnuZoo**
+
+GitHub Organization:
+
+[OnuZoo](https://github.com/OnuZoo)
+
+Repository Proyek:
+
+[Project Time-Windowed Cloud Data Platform - IPSD](https://github.com/OnuZoo/Project-Time-Windowed-Cloud-Data-Platform-IPSD)
+
+---
+
+## 📄 Lisensi
+
+Proyek ini dikembangkan untuk keperluan pembelajaran, penelitian, dan demonstrasi implementasi Data Engineering.
+
+Silakan merujuk pada informasi lisensi di repository sebelum menggunakan atau mendistribusikan ulang source code proyek.
 
 ---
 
 <div align="center">
 
-### Built with ☁️ Cloud Technology, 📊 Data Engineering, and 🐍 Python
+### ☁️ Cloud Technology · 📊 Data Engineering · 🐍 Python
 
-**Transforming raw earthquake data into meaningful insights.**
+**Mengubah data mentah menjadi informasi yang bermakna.**
 
 </div>

@@ -7,11 +7,15 @@ st.set_page_config(page_title="Earthquake Data Platform", layout="wide")
 
 # Kontrak data: nama kolom harus sama dengan DDL Supabase
 EVENT_SQL = """
-SELECT event_id, event_time, magnitude, depth_km, latitude, longitude, place,
-       region, mag_category, depth_category, tsunami, alert, sig, event_type
-FROM events
+SELECT event_id, time_utc AS event_time, magnitude, depth_km, latitude, longitude, place,
+       region, magnitude_category AS mag_category, depth_category, tsunami, alert, sig, event_type
+FROM fact_earthquake
 """
-RUN_SQL = "SELECT * FROM run_audit ORDER BY window_start_utc DESC"
+RUN_SQL = """
+SELECT run_id::text AS run_id, window_start_utc, window_end_utc, raw_count, clean_count,
+       rejected_count, execution_duration_sec, status
+FROM run_audit ORDER BY created_at DESC
+"""
 
 
 def db_url():
